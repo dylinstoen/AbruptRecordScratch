@@ -5123,6 +5123,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.GameRoot.GameRoot
   <Settings>k__BackingField: {fileID: 1576583432}
   <Progress>k__BackingField: {fileID: 158174801}
+  <SceneLoader>k__BackingField: {fileID: 1908263406}
 --- !u!1 &609924455
 GameObject:
   m_ObjectHideFlags: 0
@@ -14700,8 +14701,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1908263405}
   - component: {fileID: 1908263406}
+  - component: {fileID: 1908263407}
   m_Layer: 0
-  m_Name: SceneLoader
+  m_Name: SceneLoaderService
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -14732,6 +14734,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3d2a1c1d67011bb48ab0219a24f8b91a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+--- !u!114 &1908263407
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1908263404}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 223be89180d13bc4fa5f84a72e125a26, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
 --- !u!1 &1922056609

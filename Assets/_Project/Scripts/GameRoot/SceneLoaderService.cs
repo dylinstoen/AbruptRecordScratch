@@ -1,16 +1,26 @@
+using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
-public class SceneLoaderService : MonoBehaviour
+namespace _Project.Scripts.GameRoot
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public class SceneLoaderService : MonoBehaviour, ISceneLoaderService
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        private bool _isLoaded = false;
+        public void LoadScene(string sceneName)
+        {
+            StartCoroutine(LoadSceneRoutine(sceneName));
+        }
+        public IEnumerator LoadSceneRoutine(string sceneName)
+        {
+            _isLoaded = true;
+            AsyncOperation operation = SceneManager.LoadSceneAsync(sceneName);
+            while (!operation.isDone)
+            {
+                yield return null;
+            }
+            _isLoaded = false;
+        }
     }
 }
+
