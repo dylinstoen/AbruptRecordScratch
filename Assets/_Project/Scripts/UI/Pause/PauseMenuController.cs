@@ -1,5 +1,6 @@
 using _Project.Scripts.Core.Level.Interface;
 using _Project.Scripts.Gameplay.Enums;
+using _Project.Scripts.GameRoot;
 using _Project.Scripts.Input;
 using _Project.Scripts.UI.Navigation;
 using System;
@@ -9,42 +10,34 @@ namespace _Project.Scripts.UI.Pause {
     public class PauseMenuController : MonoBehaviour {
         [SerializeField] private MenuNavigationController navigation;
         [SerializeField] private MenuPage pausePage;
+        [SerializeField] private MenuOption mainMenuOption;
+        [SerializeField] private MenuPage pauseMenuPromptPage;
+        [SerializeField] private PauseMenuPromptController pauseMenuPromptController;
 
-        private ILevelController _levelController;
+        private ILevelStateController _levelStateController;
         private ILevelStateSource _levelStateSource;
         private IInputModeService _inputMode;
         private GameplayPauseInput _pauseInput;
+        private ISceneLoaderService _sceneLoaderService;
 
         private bool _pauseMenuOpen;
 
         public void Initialize(
-            ILevelController levelController,
+            ILevelStateController levelStateController,
             ILevelStateSource levelStateSource,
             IInputModeService inputMode,
-            GameplayPauseInput pauseInput
+            GameplayPauseInput pauseInput,
+            ISceneLoaderService sceneLoaderService
         ) {
             Unsubscribe();
-
-            _levelController =
-                levelController ??
-                throw new ArgumentNullException(nameof(levelController));
-
-            _levelStateSource =
-                levelStateSource ??
-                throw new ArgumentNullException(nameof(levelStateSource));
-
-            _inputMode =
-                inputMode ??
-                throw new ArgumentNullException(nameof(inputMode));
-
-            _pauseInput =
-                pauseInput ??
-                throw new ArgumentNullException(nameof(pauseInput));
-
+            _levelStateController = levelStateController ?? throw new ArgumentNullException(nameof(levelStateController));
+            _levelStateSource = levelStateSource ?? throw new ArgumentNullException(nameof(levelStateSource));
+            _inputMode = inputMode ?? throw new ArgumentNullException(nameof(inputMode));
+            _pauseInput = pauseInput ?? throw new ArgumentNullException(nameof(pauseInput));
+            _sceneLoaderService = sceneLoaderService ?? throw new ArgumentNullException(nameof(sceneLoaderService));
             _pauseMenuOpen = false;
-
+            pauseMenuPromptController.Initialize(this);
             navigation.Close();
-
             Subscribe();
         }
 
@@ -71,10 +64,7 @@ namespace _Project.Scripts.UI.Pause {
         }
 
         private void OnPauseRequested() {
-            if (_levelStateSource.CurrentState != LevelState.Playing)
-                return;
-
-            _levelController.TogglePauseLevel(true);
+            _levelStateController.PauseLevel();
         }
 
         private void OnLevelStateChanged(LevelState state) {
@@ -84,8 +74,13 @@ namespace _Project.Scripts.UI.Pause {
                     break;
 
                 case LevelState.Playing:
-                    if (_pauseMenuOpen)
-                        ClosePauseMenu();
+                    ClosePauseMenu();
+                    _inputMode.SetGameplay();
+                    break;
+
+                case LevelState.Dead:
+                case LevelState.Completed:
+                    ClosePauseMenu();
                     break;
             }
         }
@@ -109,18 +104,23 @@ namespace _Project.Scripts.UI.Pause {
 
             _pauseMenuOpen = false;
 
-            navigation.Close();
+            navigation.RequestBack();
 
             Time.timeScale = 1f;
-
-            _inputMode.SetGameplay();
         }
 
         public void Resume() {
-            if (_levelStateSource.CurrentState != LevelState.Paused)
-                return;
+            _levelStateController.ResumeLevel();
+        }
 
-            _levelController.TogglePauseLevel(false);
+        public void OnOpenPausePrompt() {
+            navigation.OpenSubmenu(pauseMenuPromptPage, mainMenuOption);
+        }
+        public void GoToMainMenu() {
+            _sceneLoaderService.LoadScene("MainMenu");
+        }
+        public void CloseSubmenu() {
+            navigation.RequestBack();
         }
     }
 }

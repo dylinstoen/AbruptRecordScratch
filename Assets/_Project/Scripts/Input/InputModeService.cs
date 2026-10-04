@@ -5,7 +5,9 @@ namespace _Project.Scripts.Input {
     public sealed class InputModeService : MonoBehaviour, IInputModeService {
         [SerializeField] private PlayerInput playerInput;
         [SerializeField] private DeathUiInput deathUiInput;
-        public IDeathUIIInputEvent DeathUIIInputEvent => deathUiInput; 
+        [SerializeField] private LevelCompleteUiInput levelCompleteUiInput;
+        public IDeathUIIInputEvent DeathUIIInputEvent => deathUiInput;
+        public ILevelCompleteUIInputEvent LevelCompleteUIInputEvent => levelCompleteUiInput;
         public void SetGameplay()
         {
             playerInput.SwitchCurrentActionMap("Gameplay");
@@ -21,6 +23,11 @@ namespace _Project.Scripts.Input {
         public void SetUI() {
             playerInput.SwitchCurrentActionMap("UI");
 
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
+        public void SetLevelComplete() {
+            playerInput.SwitchCurrentActionMap("LevelComplete");
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
         }

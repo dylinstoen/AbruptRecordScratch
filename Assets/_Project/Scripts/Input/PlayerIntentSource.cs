@@ -3,9 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 namespace _Project.Scripts.Input {
-    public sealed class PlayerIntentSource :
-        MonoBehaviour,
-        IIntentSource {
+    public sealed class PlayerIntentSource : MonoBehaviour, IIntentSource {
 
         [SerializeField] private PlayerInput playerInput;
 

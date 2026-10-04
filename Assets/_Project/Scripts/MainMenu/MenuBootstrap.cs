@@ -10,6 +10,8 @@ namespace _Project.Scripts.MainMenu {
         
         [SerializeField] private MenuInputModeTracker inputModeTracker;
         [SerializeField] private MenuNavigationController navigation;
+        [Header("Level Select")]
+        [SerializeField] private LevelSelectController levelSelectController;
 
         [Header("Menu Page")]
         [SerializeField] private MainMenuController mainMenuController;
@@ -34,8 +36,9 @@ namespace _Project.Scripts.MainMenu {
         private void Start() {
             keybindSessionController.Initialize(inputBindingController, navigation);
             settingsSessionController.Initialize(settingsService, navigation);
-            mainMenuController.Initalize(settingsSessionController, GameRoot.GameRoot.Instance.Progress);
+            mainMenuController.Initialize(settingsSessionController, GameRoot.GameRoot.Instance.Progress, GameRoot.GameRoot.Instance.SceneLoader);
             settingsMenuController.Initialize(keybindSessionController, navigation);
+            levelSelectController.Initialize(GameRoot.GameRoot.Instance.Progress, GameRoot.GameRoot.Instance.SceneLoader);
 
             actionContainer.Initialize(actions.FindActionMap("Gameplay"), keybindMenuController);
             keybindMenuController.Initialize(navigation);

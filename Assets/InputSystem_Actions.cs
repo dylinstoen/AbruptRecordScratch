@@ -453,6 +453,57 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             ]
         },
         {
+            ""name"": ""LevelComplete"",
+            ""id"": ""c66f1acd-996e-4458-864d-2a5979f7efc8"",
+            ""actions"": [
+                {
+                    ""name"": ""Continue"",
+                    ""type"": ""Button"",
+                    ""id"": ""9674e846-698f-40c7-a37f-b1e147e16539"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                }
+            ],
+            ""bindings"": [
+                {
+                    ""name"": """",
+                    ""id"": ""a4db50bd-ba39-4484-bba8-feb3f4de3478"",
+                    ""path"": ""<Keyboard>/anyKey"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Continue"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""90ddf542-e54c-49f4-b9d0-833847f1753e"",
+                    ""path"": ""*/{Submit}"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Gamepad"",
+                    ""action"": ""Continue"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""1883637b-f4e2-4eb8-9b59-38c57c20c183"",
+                    ""path"": ""<Mouse>/press"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""Continue"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                }
+            ]
+        },
+        {
             ""name"": ""Dead"",
             ""id"": ""950e6df8-ff33-4ace-9647-eada3e55a126"",
             ""actions"": [
@@ -486,6 +537,17 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": "";Gamepad"",
+                    ""action"": ""Continue"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""781212af-6207-477f-ae9a-bf5856c02d43"",
+                    ""path"": ""<Mouse>/press"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard&Mouse"",
                     ""action"": ""Continue"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
@@ -1102,6 +1164,9 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         m_Gameplay_SwitchDelta = m_Gameplay.FindAction("Switch Delta", throwIfNotFound: true);
         m_Gameplay_Interact = m_Gameplay.FindAction("Interact", throwIfNotFound: true);
         m_Gameplay_Pause = m_Gameplay.FindAction("Pause", throwIfNotFound: true);
+        // LevelComplete
+        m_LevelComplete = asset.FindActionMap("LevelComplete", throwIfNotFound: true);
+        m_LevelComplete_Continue = m_LevelComplete.FindAction("Continue", throwIfNotFound: true);
         // Dead
         m_Dead = asset.FindActionMap("Dead", throwIfNotFound: true);
         m_Dead_Continue = m_Dead.FindAction("Continue", throwIfNotFound: true);
@@ -1122,6 +1187,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
     ~@InputSystem_Actions()
     {
         UnityEngine.Debug.Assert(!m_Gameplay.enabled, "This will cause a leak and performance issues, InputSystem_Actions.Gameplay.Disable() has not been called.");
+        UnityEngine.Debug.Assert(!m_LevelComplete.enabled, "This will cause a leak and performance issues, InputSystem_Actions.LevelComplete.Disable() has not been called.");
         UnityEngine.Debug.Assert(!m_Dead.enabled, "This will cause a leak and performance issues, InputSystem_Actions.Dead.Disable() has not been called.");
         UnityEngine.Debug.Assert(!m_UI.enabled, "This will cause a leak and performance issues, InputSystem_Actions.UI.Disable() has not been called.");
     }
@@ -1357,6 +1423,102 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
     /// Provides a new <see cref="GameplayActions" /> instance referencing this action map.
     /// </summary>
     public GameplayActions @Gameplay => new GameplayActions(this);
+
+    // LevelComplete
+    private readonly InputActionMap m_LevelComplete;
+    private List<ILevelCompleteActions> m_LevelCompleteActionsCallbackInterfaces = new List<ILevelCompleteActions>();
+    private readonly InputAction m_LevelComplete_Continue;
+    /// <summary>
+    /// Provides access to input actions defined in input action map "LevelComplete".
+    /// </summary>
+    public struct LevelCompleteActions
+    {
+        private @InputSystem_Actions m_Wrapper;
+
+        /// <summary>
+        /// Construct a new instance of the input action map wrapper class.
+        /// </summary>
+        public LevelCompleteActions(@InputSystem_Actions wrapper) { m_Wrapper = wrapper; }
+        /// <summary>
+        /// Provides access to the underlying input action "LevelComplete/Continue".
+        /// </summary>
+        public InputAction @Continue => m_Wrapper.m_LevelComplete_Continue;
+        /// <summary>
+        /// Provides access to the underlying input action map instance.
+        /// </summary>
+        public InputActionMap Get() { return m_Wrapper.m_LevelComplete; }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Enable()" />
+        public void Enable() { Get().Enable(); }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Disable()" />
+        public void Disable() { Get().Disable(); }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.enabled" />
+        public bool enabled => Get().enabled;
+        /// <summary>
+        /// Implicitly converts an <see ref="LevelCompleteActions" /> to an <see ref="InputActionMap" /> instance.
+        /// </summary>
+        public static implicit operator InputActionMap(LevelCompleteActions set) { return set.Get(); }
+        /// <summary>
+        /// Adds <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+        /// </summary>
+        /// <param name="instance">Callback instance.</param>
+        /// <remarks>
+        /// If <paramref name="instance" /> is <c>null</c> or <paramref name="instance"/> have already been added this method does nothing.
+        /// </remarks>
+        /// <seealso cref="LevelCompleteActions" />
+        public void AddCallbacks(ILevelCompleteActions instance)
+        {
+            if (instance == null || m_Wrapper.m_LevelCompleteActionsCallbackInterfaces.Contains(instance)) return;
+            m_Wrapper.m_LevelCompleteActionsCallbackInterfaces.Add(instance);
+            @Continue.started += instance.OnContinue;
+            @Continue.performed += instance.OnContinue;
+            @Continue.canceled += instance.OnContinue;
+        }
+
+        /// <summary>
+        /// Removes <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+        /// </summary>
+        /// <remarks>
+        /// Calling this method when <paramref name="instance" /> have not previously been registered has no side-effects.
+        /// </remarks>
+        /// <seealso cref="LevelCompleteActions" />
+        private void UnregisterCallbacks(ILevelCompleteActions instance)
+        {
+            @Continue.started -= instance.OnContinue;
+            @Continue.performed -= instance.OnContinue;
+            @Continue.canceled -= instance.OnContinue;
+        }
+
+        /// <summary>
+        /// Unregisters <param cref="instance" /> and unregisters all input action callbacks via <see cref="LevelCompleteActions.UnregisterCallbacks(ILevelCompleteActions)" />.
+        /// </summary>
+        /// <seealso cref="LevelCompleteActions.UnregisterCallbacks(ILevelCompleteActions)" />
+        public void RemoveCallbacks(ILevelCompleteActions instance)
+        {
+            if (m_Wrapper.m_LevelCompleteActionsCallbackInterfaces.Remove(instance))
+                UnregisterCallbacks(instance);
+        }
+
+        /// <summary>
+        /// Replaces all existing callback instances and previously registered input action callbacks associated with them with callbacks provided via <param cref="instance" />.
+        /// </summary>
+        /// <remarks>
+        /// If <paramref name="instance" /> is <c>null</c>, calling this method will only unregister all existing callbacks but not register any new callbacks.
+        /// </remarks>
+        /// <seealso cref="LevelCompleteActions.AddCallbacks(ILevelCompleteActions)" />
+        /// <seealso cref="LevelCompleteActions.RemoveCallbacks(ILevelCompleteActions)" />
+        /// <seealso cref="LevelCompleteActions.UnregisterCallbacks(ILevelCompleteActions)" />
+        public void SetCallbacks(ILevelCompleteActions instance)
+        {
+            foreach (var item in m_Wrapper.m_LevelCompleteActionsCallbackInterfaces)
+                UnregisterCallbacks(item);
+            m_Wrapper.m_LevelCompleteActionsCallbackInterfaces.Clear();
+            AddCallbacks(instance);
+        }
+    }
+    /// <summary>
+    /// Provides a new <see cref="LevelCompleteActions" /> instance referencing this action map.
+    /// </summary>
+    public LevelCompleteActions @LevelComplete => new LevelCompleteActions(this);
 
     // Dead
     private readonly InputActionMap m_Dead;
@@ -1769,6 +1931,21 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnPause(InputAction.CallbackContext context);
+    }
+    /// <summary>
+    /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "LevelComplete" which allows adding and removing callbacks.
+    /// </summary>
+    /// <seealso cref="LevelCompleteActions.AddCallbacks(ILevelCompleteActions)" />
+    /// <seealso cref="LevelCompleteActions.RemoveCallbacks(ILevelCompleteActions)" />
+    public interface ILevelCompleteActions
+    {
+        /// <summary>
+        /// Method invoked when associated input action "Continue" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnContinue(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Dead" which allows adding and removing callbacks.

@@ -10,7 +10,7 @@ namespace _Project.Scripts.Actors {
         [SerializeField] private WeaponOwner weaponOwner;
         ILevelStateSource levelStateSource;
 
-        public void Initialize(ILevelStateSource levelStateSource, ILevelController levelController) {
+        public void Initialize(ILevelStateSource levelStateSource, ILevelStateController levelController) {
             this.levelStateSource = levelStateSource;
             this.levelStateSource.StateChanged += OnStateChanged;
             canTick = levelStateSource.CurrentState == LevelState.Playing;

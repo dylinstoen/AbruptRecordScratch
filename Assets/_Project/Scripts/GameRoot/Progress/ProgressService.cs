@@ -32,7 +32,7 @@ namespace _Project.Scripts.GameRoot {
         }
 
         public bool IsLevelUnlocked(int level) {
-            return level <= CurrentLevel;
+            return level <= CurrentLevel || level == CurrentLevel;
         }
 
         public void ResetProgress() {

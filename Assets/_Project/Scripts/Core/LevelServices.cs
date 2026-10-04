@@ -9,7 +9,7 @@ namespace _Project.Scripts.Core {
     /// <summary>
     /// For Game objects that already exist in the scene and need access to global services
     /// </summary>
-    public sealed class SceneServices : MonoBehaviour {
+    public sealed class LevelServices : MonoBehaviour {
         [Header("Gameplay")]
         [SerializeField] private MonoBehaviour impactService;
         [SerializeField] private MonoBehaviour audioService;

@@ -1,30 +1,29 @@
 using _Project.Scripts.Core.Level.Interface;
 using _Project.Scripts.Gameplay;
+using _Project.Scripts.UI.DeathScreen;
 using TMPro;
 using UnityEngine;
 
-public class LevelCompletedScreen : MonoBehaviour
-{
-    [SerializeField] private GameObject levelCompletedScreen;
-    [SerializeField] private TMP_Text coinText;
-    private ILevelStateSource _levelController;
-    private ICoinService _coinService;
+namespace _Project.Scripts.UI {
+    public class LevelCompletedScreen : MonoBehaviour, ILevelCompleteScreen {
+        [SerializeField] private GameObject levelCompletedScreen;
+        [SerializeField] private TMP_Text coinText;
+        private ICoinService _coinService;
 
-    private void Start() {
-        levelCompletedScreen.SetActive(false);
-    }
+        private void CompleteLevel() {
+            levelCompletedScreen.SetActive(true);
+            coinText.text = "You Scored: " + _coinService.GetCoins().ToString() + " Points";
+        }
+        public void Initialize(ICoinService coinService) {
+            _coinService = coinService;
+        }
 
-    private void OnLevelCompleted() {
-        levelCompletedScreen.SetActive(true);
-        coinText.text = "You Scored: " + _coinService.GetCoins().ToString() + " Points";
+        public void Show() {
+            CompleteLevel();
+        }
+        public void Hide() {
+            levelCompletedScreen.SetActive(false);
+        }
     }
-    public void Initialize(ILevelStateSource levelController, ICoinService coinService) {
-        _levelController = levelController;
-        _coinService = coinService;
-        levelController.LevelCompleted += OnLevelCompleted;
-    }
-    private void OnDisable() {
-        _levelController.LevelCompleted -= OnLevelCompleted;
-    }
-
 }
+

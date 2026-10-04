@@ -3,6 +3,7 @@
         void SetGameplay();
         void SetUI();
         void SetDead();
+        void SetLevelComplete();
         IDeathUIIInputEvent DeathUIIInputEvent { get; }
     }
 }

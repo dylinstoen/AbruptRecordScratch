@@ -21,8 +21,10 @@ using _Project.Scripts.UI.Navigation;
 namespace _Project.Scripts.Gameplay {
     public class LevelBootstrap : MonoBehaviour {
         [Header("Level")]
-        [SerializeField, Anywhere] private InterfaceRef<ILevelController> levelControllerRef;
+        [SerializeField, Anywhere] private InterfaceRef<ILevelStateController> levelStateControllerRef;
         [SerializeField, Anywhere] private InterfaceRef<ILevelStateSource> levelStateSourceRef;
+        [SerializeField] private LevelLifecycleController levelLifecycleController;
+        [Header("End Level")]
         [SerializeField] private EndLevelTrigger endLevelTrigger;
         [Header("Camera")] 
         [SerializeField] private Camera cameraSource;
@@ -53,7 +55,6 @@ namespace _Project.Scripts.Gameplay {
         [SerializeField] private GameplayPauseInput gameplayPauseInput;
 
         [Header("Services")]
-        [SerializeField] private GameManager gameManager;
         [SerializeField] private ImpactService impactService;
         [SerializeField] private AudioService audioService;
         [SerializeField] private EnemySpawnService enemySpawnService;
@@ -80,26 +81,33 @@ namespace _Project.Scripts.Gameplay {
                 InteractionPresenter = interactionPresenter,
                 AudioService = audioService,
                 LevelStateSource = levelStateSourceRef.Value,
-                levelController = levelControllerRef.Value,
+                levelController = levelStateControllerRef.Value,
                 SettingsService = settingsInScene
             });
             // Bind Services
             healthHud.BindHealthEvents(player.HealthEvents);
             weaponHud.BindAmmoEvents(player.AmmoEvents);
-            gameManager.Initialize(player.DeathEvents, deathScreen, inputModeService, inputModeService.DeathUIIInputEvent, levelControllerRef.Value);
+            levelLifecycleController.Initialize(player.DeathEvents, 
+                deathScreen, 
+                inputModeService, 
+                inputModeService.DeathUIIInputEvent, 
+                levelStateControllerRef.Value, 
+                GameRoot.GameRoot.Instance.SceneLoader, 
+                endLevelTrigger, levelCompletedScreen, 
+                inputModeService.LevelCompleteUIInputEvent,
+                GameRoot.GameRoot.Instance.Progress);
             playerService.Value.Initialize(player);
             coinHud.Initalize(coinService.Value);
             stainPool.Initialize(levelStateSourceRef.Value);
             splatterPool.Initialize(levelStateSourceRef.Value);
             enemySpawnService.SpawnEnemies(levelStateSourceRef.Value);
             pauseHud.Initialize(levelStateSourceRef.Value);
-            endLevelTrigger.Initialize(levelControllerRef.Value);
-            levelCompletedScreen.Initialize(levelStateSourceRef.Value, coinService.Value);
-            levelControllerRef.Value.StartLevel();
+            levelCompletedScreen.Initialize(coinService.Value);
             mainCameraFOV.Initialize(settingsInScene);
-
             pausePage.Initialize(menuInputModeTracker);
-            pauseMenuController.Initialize(levelControllerRef.Value, levelStateSourceRef.Value, inputModeService, gameplayPauseInput);
+            pauseMenuController.Initialize(levelStateControllerRef.Value, levelStateSourceRef.Value, inputModeService, gameplayPauseInput, GameRoot.GameRoot.Instance.SceneLoader);
+            levelStateControllerRef.Value.StartLevel();
+
         }
 
         private void OnValidate() => this.ValidateRefs();

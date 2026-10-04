@@ -3,6 +3,7 @@ using _Project.Scripts.UI.Navigation;
 using _Project.Scripts.GameRoot;
 namespace _Project.Scripts.MainMenu {
     public class MainMenuController : MonoBehaviour {
+        [SerializeField] private int firstLevelIndex = 1;
         [SerializeField] private MenuNavigationController navigation;
 
         [Header("Pages")]
@@ -13,25 +14,44 @@ namespace _Project.Scripts.MainMenu {
         [SerializeField] private MenuOption newGameOption;
         [SerializeField] private MenuOption levelSelectOption;
         [SerializeField] private MenuOption settingsOption;
+        [SerializeField] private MenuOption continueButton;
         [Header("Prompt")]
-        [SerializeField] private MenuPage resetProgressPrompt;
+        [SerializeField] private MenuPage newGamePromptPage;
+        [SerializeField] private NewGamePromptController newGamePromptController;
+        
 
         private SettingsSessionController _settingsSessionController;
         private IProgressService _progressService;
-        
-        public void Initalize(SettingsSessionController settingsSessionController, IProgressService progressService) {
+        private ISceneLoaderService _sceneLoaderService;
+
+        public void Initialize(SettingsSessionController settingsSessionController, IProgressService progressService, ISceneLoaderService sceneLoaderService) {
             _settingsSessionController = settingsSessionController;
+            _sceneLoaderService = sceneLoaderService;
             _progressService = progressService;
+            continueButton.gameObject.SetActive(progressService.HasProgress);
+            newGamePromptController.Initialize(this);
         }
 
         public void OnNewGame() {
             if (_progressService == null)
                 return;
             if (_progressService.HasProgress) {
-                navigation.OpenSubmenu(resetProgressPrompt, newGameOption);
+                navigation.OpenSubmenu(newGamePromptPage, newGameOption);
                 return;
             }
+            ConfirmNewGame();
+        }
+        public void ConfirmNewGame() {
+            _progressService.ResetProgress();
+            _sceneLoaderService.LoadLevel(firstLevelIndex);
+        }
 
+        public void CloseSubmenu() {
+            navigation.RequestBack();
+        }
+
+        public void OnContinueButtonPressed() {
+            _sceneLoaderService.LoadLevel(_progressService.CurrentLevel);
         }
 
         public void OpenSettings() {

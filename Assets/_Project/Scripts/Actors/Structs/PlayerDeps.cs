@@ -21,7 +21,7 @@ namespace _Project.Scripts.Actors {
         public IInteractionPresenter InteractionPresenter;
         public IAudioService AudioService;
         public ILevelStateSource LevelStateSource;
-        public ILevelController levelController;
+        public ILevelStateController levelController;
         public ISettingsService SettingsService;
     }
 }
