@@ -16,6 +16,9 @@ namespace _Project.Scripts.Gameplay.Combat.Enemies {
         public void Initalize(ILevelStateSource levelStateSource) {
             this.levelStateSource = levelStateSource;
             this.levelStateSource.StateChanged += OnStateChanged;
+            if(enemyProjectile == null) {
+                return;
+            }
             enemyProjectile.Inititalize(levelStateSource);
 
         }
