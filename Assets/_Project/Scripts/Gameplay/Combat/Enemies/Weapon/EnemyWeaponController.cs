@@ -10,7 +10,11 @@ namespace _Project.Scripts.Combat.Weapon {
         public SourceAudioImpactProfileSO audioVisual;
         public Animator animator;
         public float damage = 10f;
-        public float attackTime = 2f;
+        public event Action FinishedAttack;
+        protected void InvokeFinishedAttack() {
+            FinishedAttack?.Invoke();
+        }
+
         public float coolDown = 1f;
 
         public abstract void Tick();

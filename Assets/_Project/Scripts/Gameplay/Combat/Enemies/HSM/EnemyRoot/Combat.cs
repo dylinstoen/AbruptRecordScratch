@@ -16,9 +16,19 @@ namespace _Project.Scripts.Combat.HSM {
             _playerDetector = playerDetector;
         }
 
-        protected override State GetInitialState() => Attack;
 
-        protected override State GetTransition() =>
-            !_playerDetector.CanAttackPlayer() ? ((EnemyRoot)Parent).Chase : null;
+        protected override State GetInitialState() {
+            if (!_playerDetector.CanAttackPlayer() && Attack.IsFinished()) {
+                return ((EnemyRoot)Parent).ChaseState;
+            }
+            return Attack;
+        }
+
+        protected override State GetTransition() {
+            if (!_playerDetector.CanAttackPlayer() && Attack.IsFinished()) {
+                return ((EnemyRoot)Parent).ChaseState;
+            }
+            return null;
+        }
     }
 }

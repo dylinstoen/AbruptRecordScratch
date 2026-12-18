@@ -7,7 +7,7 @@ namespace _Project.Scripts.Combat.HSM {
         public enum RepositionDirection{Left, Right}
         public RepositionType repositionType;
         public Vector2 repositionRange;
-        public float timeToLive;
+        public Vector2 timeTillYouJustTryToAttackAnyWays;
         [Header("Ranged")]
         [Tooltip("Range from the player that the Entity is allowed to reposition too. Only for Ranged types.")]
         public float flexibility;

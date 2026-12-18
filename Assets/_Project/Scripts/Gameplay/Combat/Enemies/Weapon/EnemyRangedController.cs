@@ -18,6 +18,7 @@ public class EnemyRangedController : EnemyWeaponController {
     [Header("Ranged Controller")]
     [SerializeField] private EnemyProjectile enemyProjectile;
     [SerializeField, Self] private Animator enemyAnimator;
+    public float attackTime = 2f;
     private CountdownTimer _stateTimer;
     public float projectileDelay = 0.2f;
     private bool _wantsToFire;

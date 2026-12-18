@@ -22,7 +22,7 @@ namespace _Project.Scripts.Input {
         }
         private void OnContinuePerformed(InputAction.CallbackContext _)
         {
-            if (playerInput.currentActionMap is { name: "Dead" })
+            if (playerInput.currentActionMap is { name: "DeadState" })
             {
                 Debug.Log("Continue Requested");
                 ContinueRequested?.Invoke();

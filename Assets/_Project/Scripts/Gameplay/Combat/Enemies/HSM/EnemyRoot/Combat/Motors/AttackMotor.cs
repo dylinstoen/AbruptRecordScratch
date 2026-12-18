@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using _Project.Scripts.Combat.Weapon;
 using _Project.Scripts.Utilities;
 using UnityEngine;
@@ -15,7 +16,7 @@ namespace _Project.Scripts.Combat.HSM {
         private Transform _target;
         private readonly Transform _source;
         private int _shotsRemaining;
-        private EnemyWeaponController  _controller;
+        private EnemyWeaponController _controller;
         
         public AttackMotor(AttackDeps attackDeps, Transform source, Animator animator) {
             _shotCount = attackDeps.shotCount;
@@ -23,19 +24,21 @@ namespace _Project.Scripts.Combat.HSM {
             _maxAttackAngle = attackDeps.maxAttackAngle;
             _source = source;
             _controller = attackDeps.enemyWeaponController;
+            
         }
 
+        internal void StopFire() {
+            IsRunning = false;
+            _target = null;
+            _controller.FinishedAttack -= OnFinishedAttacking;
+        }
         public void Update(float deltaTime) {
             if (!IsRunning || !_target)
                 return;
             RotateTowardsTarget();
             if (!IsFacingTarget())
                 return;
-            if (!_controller.CanAttack()) {
-                return;
-            }
             if (_shotsRemaining <= 0) {
-                StopAttack();
                 return;
             }
             FireShot();
@@ -45,13 +48,6 @@ namespace _Project.Scripts.Combat.HSM {
         void FireShot() {
             _controller.StartFire();
         } 
-
-        public void StopAttack() {
-            IsRunning = false;
-            _target = null;
-            _controller.StopFire();
-            _shotsRemaining = 0;
-        }
 
         private void RotateTowardsTarget() {
             Vector3 directionToTarget = _target.position - _source.position;
@@ -72,12 +68,16 @@ namespace _Project.Scripts.Combat.HSM {
         }
 
         public void BeginAttck(Transform target) {
-            if (!target || _shotCount <= 0)
+            if (!target)
                 return;
-            
             _target = target;
+            _controller.FinishedAttack += OnFinishedAttacking;
             _shotsRemaining = _shotCount;
             IsRunning = true;
+        }
+
+        private void OnFinishedAttacking() {
+            IsRunning = false;
         }
     }
 }

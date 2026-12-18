@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: SphereCast
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Weapon.SphereCastEmitterModeSO
   radius: 0.17
-  maxDistance: 1
+  maxDistance: 2

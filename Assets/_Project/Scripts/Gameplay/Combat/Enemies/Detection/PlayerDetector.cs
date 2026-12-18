@@ -14,32 +14,85 @@ namespace _Project.Scripts.Combat.BaseEnemy {
         [SerializeField] private LayerMask attackLayerMask;
         private CountdownTimer _detectionTimer;
         private IDetectionStrategy _detectionStrategy;
-        
+        [SerializeField] private EnemyEncounter encounter;
+
 
         private void Start() {
             _detectionTimer = new CountdownTimer(detectionCooldown);
             _detectionStrategy = new ConeDetectionStrategy(detectionAngle, detectionRadius, innerDetectionRadius);
         }
-        
-        public bool PlayerExist() => SceneServiceLocator.Current.Player.PlayerFacade != null;
-        
-        public bool CanDetectPlayer() {
-            Transform target = SceneServiceLocator.Current.Player.PlayerFacade.Root;
-            if (!target)
+
+        private void OnEnable() {
+            if(encounter == null) {
+                return;
+            }
+            encounter.Register(this);
+        }
+
+        private void OnDisable() {
+            if (encounter == null) {
+                return;
+            }
+            encounter.Unregister(this);
+        }
+
+        public bool PlayerExist() {
+            var playerFacade = SceneServiceLocator.Current.Player.PlayerFacade;
+            if (playerFacade is UnityEngine.Object obj && obj == null) {
                 return false;
+            }
+            if (playerFacade == null) {
+                return false;
+            }
+            return true;
+        }
+        
+        public bool ShouldEnterCombat() {
+            if(encounter != null && encounter.IsActive) {
+                return true;
+            }
+            if(!CanDetectPlayer()) {
+                return false;
+            }
+            encounter?.Activate();
+            return true;
+        }
+
+        public bool CanDetectPlayer() {
+            if (!TryGetPlayerTarget(out Transform target)) {
+                return false;
+            }
             bool detectPlayer = _detectionStrategy.Execute(target, transform, _detectionTimer);
             return _detectionTimer.IsRunning || detectPlayer;
         }
-        
+
+        private bool TryGetPlayerTarget(out Transform target) {
+            target = null;
+
+            var playerFacade = SceneServiceLocator.Current.Player.PlayerFacade;
+
+            if (playerFacade is UnityEngine.Object obj && obj == null)
+                return false;
+
+            if (playerFacade == null)
+                return false;
+
+            target = playerFacade.Root;
+            return target != null;
+        }
+
         void Update() => _detectionTimer.Tick(Time.deltaTime);
+
         
         public bool CanAttackPlayer() {
-            Transform target = SceneServiceLocator.Current.Player.PlayerFacade.Root;
-            if (!target)
+            if (!TryGetPlayerTarget(out Transform target)) {
                 return false;
-            var directionToPlayer = target.position - transform.position;
-            return Physics.Raycast(transform.position, directionToPlayer, attackRange, attackLayerMask, QueryTriggerInteraction.Ignore);
+            }
+            bool canDetectPlayer = Physics.CheckSphere(transform.position, attackRange, attackLayerMask, QueryTriggerInteraction.Ignore);
+            Debug.Log("Can Attack Player: " + canDetectPlayer);
+            return canDetectPlayer;
         }
+
         public void SetDetectionStrategy(IDetectionStrategy detectionStrategy) => _detectionStrategy = detectionStrategy;
 
 
@@ -49,7 +102,7 @@ namespace _Project.Scripts.Combat.BaseEnemy {
             Gizmos.color = Color.blue;
             Gizmos.DrawWireSphere(transform.position, innerDetectionRadius);
             Gizmos.color = Color.green;
-            Gizmos.DrawLine(transform.position, transform.position + transform.forward * attackRange);
+            Gizmos.DrawWireSphere(transform.position, attackRange);
         }
     }
 }

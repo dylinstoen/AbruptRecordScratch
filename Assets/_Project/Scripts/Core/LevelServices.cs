@@ -18,7 +18,7 @@ namespace _Project.Scripts.Core {
 
         public IImpactService Impact => (IImpactService)impactService;
         public IAudioService Audio => (IAudioService)audioService;
-        public IPlayerService Player => (IPlayerService)playerService;
+        public IPlayerService Player => playerService == null ? null : (IPlayerService)playerService;
         public ICoinService Coin => (ICoinService)coinService;
 
         private void Awake() {

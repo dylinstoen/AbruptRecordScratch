@@ -504,7 +504,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             ]
         },
         {
-            ""name"": ""Dead"",
+            ""name"": ""DeadState"",
             ""id"": ""950e6df8-ff33-4ace-9647-eada3e55a126"",
             ""actions"": [
                 {
@@ -1168,7 +1168,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         m_LevelComplete = asset.FindActionMap("LevelComplete", throwIfNotFound: true);
         m_LevelComplete_Continue = m_LevelComplete.FindAction("Continue", throwIfNotFound: true);
         // Dead
-        m_Dead = asset.FindActionMap("Dead", throwIfNotFound: true);
+        m_Dead = asset.FindActionMap("DeadState", throwIfNotFound: true);
         m_Dead_Continue = m_Dead.FindAction("Continue", throwIfNotFound: true);
         // UI
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
@@ -1188,7 +1188,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
     {
         UnityEngine.Debug.Assert(!m_Gameplay.enabled, "This will cause a leak and performance issues, InputSystem_Actions.Gameplay.Disable() has not been called.");
         UnityEngine.Debug.Assert(!m_LevelComplete.enabled, "This will cause a leak and performance issues, InputSystem_Actions.LevelComplete.Disable() has not been called.");
-        UnityEngine.Debug.Assert(!m_Dead.enabled, "This will cause a leak and performance issues, InputSystem_Actions.Dead.Disable() has not been called.");
+        UnityEngine.Debug.Assert(!m_Dead.enabled, "This will cause a leak and performance issues, InputSystem_Actions.DeadState.Disable() has not been called.");
         UnityEngine.Debug.Assert(!m_UI.enabled, "This will cause a leak and performance issues, InputSystem_Actions.UI.Disable() has not been called.");
     }
 

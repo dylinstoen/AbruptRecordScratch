@@ -12,6 +12,11 @@ namespace _Project.Scripts.Combat.HSM {
         private IPlayerFacade _playerFacade;
         private readonly RepositionMotor _repositionMotor;
         private readonly NavMeshAgent _agent;
+
+        float _timeTillYouJustTryToAttackAnywaysMin = 0f;
+        float _timeTillYouJustTryToAttackAnywaysMax = 2f;
+
+
         private bool _startedReposition;
         private CountdownTimer _timeToLiveTimer;
         public Reposition(StateMachine stateMachine, State parent, Transform source, RepositionDeps repositionDeps, NavMeshAgent agent, PlayerDetector playerDetector, Animator animator) : base(stateMachine, parent) {
@@ -21,21 +26,36 @@ namespace _Project.Scripts.Combat.HSM {
                 ? new MeleeRepositionMotor(repositionDeps, source, agent, animator)
                 : new RangedRepositionMotor(repositionDeps, source, agent, animator);
             _agent = agent;
-            _timeToLiveTimer = new CountdownTimer(repositionDeps.timeToLive);
+            _timeTillYouJustTryToAttackAnywaysMin = repositionDeps.timeTillYouJustTryToAttackAnyWays.x;
+            _timeTillYouJustTryToAttackAnywaysMax = repositionDeps.timeTillYouJustTryToAttackAnyWays.y;
+            _timeToLiveTimer = new CountdownTimer(Random.Range(_timeTillYouJustTryToAttackAnywaysMin, _timeTillYouJustTryToAttackAnywaysMax));
         }
 
         protected override void OnEnter() {
             _playerFacade = SceneServiceLocator.Current.Player.PlayerFacade;
+            if (_playerFacade is UnityEngine.Object obj && obj == null) {
+                return;
+            }
+            if (_playerFacade == null) {
+                return;
+            }
             _startedReposition = false;
             _repositionMotor.OnEnter();
             _agent.isStopped = false;
-            _agent.ResetPath(); 
+            _agent.ResetPath();
+            _timeToLiveTimer.Reset(Random.Range(_timeTillYouJustTryToAttackAnywaysMin, _timeTillYouJustTryToAttackAnywaysMax));
             _timeToLiveTimer.Start();
         }
 
         protected override void OnUpdate(float deltaTime) {
             if (_playerFacade == null) {
                 _playerFacade = SceneServiceLocator.Current.Player.PlayerFacade;
+                if( _playerFacade is UnityEngine.Object obj && obj == null) {
+                    return;
+                }
+                if (_playerFacade == null) {
+                    return;
+                }
                 return;
             }
             if (!_startedReposition) {

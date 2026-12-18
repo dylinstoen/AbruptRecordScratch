@@ -32,11 +32,11 @@ namespace _Project.Scripts.Combat.HSM {
 
         protected override State GetTransition() {
             var root = (EnemyRoot)Parent;
-            var canDetect = _playerDetector.CanDetectPlayer();
+            var canDetect = _playerDetector.ShouldEnterCombat();
             var canAttack = _playerDetector.CanAttackPlayer();
             return canDetect switch {
-                true when canAttack => root.Combat,
-                true => root.Chase,
+                true when canAttack => root.CombatState,
+                true => root.ChaseState,
                 _ => null
             };
         }

@@ -9,6 +9,8 @@ namespace _Project.Scripts.Actors {
         [SerializeField] private int _maxHealth = 100;
         private int _currentHealth;
         public event Action<int, int> HealthChanged;
+        public event Action TakenDamage;
+        public event Action HealedAction;
         public event Action InternalDied;
         
         private void Start() {
@@ -25,13 +27,15 @@ namespace _Project.Scripts.Actors {
             _currentHealth -= ctx.Damage;
             _currentHealth = Mathf.Max(0, _currentHealth);
             HealthChanged?.Invoke(_currentHealth, _maxHealth);
-            if(_currentHealth == 0) InternalDied?.Invoke();
+            TakenDamage?.Invoke();
+            if (_currentHealth == 0) InternalDied?.Invoke();
         }
 
         public bool AddHealth(int amount) {
             if(_currentHealth == _maxHealth) return false;
             _currentHealth = Mathf.Min(amount + _currentHealth, _maxHealth);
             HealthChanged?.Invoke(_currentHealth, _maxHealth);
+            HealedAction?.Invoke();
             return true;
         }
     }

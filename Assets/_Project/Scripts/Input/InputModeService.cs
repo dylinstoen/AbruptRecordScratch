@@ -17,7 +17,7 @@ namespace _Project.Scripts.Input {
 
         public void SetDead()
         {
-            playerInput.SwitchCurrentActionMap("Dead");
+            playerInput.SwitchCurrentActionMap("DeadState");
         }
 
         public void SetUI() {

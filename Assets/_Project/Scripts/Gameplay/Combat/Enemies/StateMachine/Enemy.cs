@@ -32,10 +32,10 @@ namespace _Project.Scripts.Combat.BaseEnemy {
             EnemyWanderState wanderState = new EnemyWanderState(this, animator, wanderRadius, agent, wanderZone, startPosition);
             EnemyAttackState attackState = new EnemyAttackState(this, animator, agent, enemyAttackController);
             EnemyRepositionState repositionState = new EnemyRepositionState(this, animator, agent, enemyRepositionController);
-            At(wanderState, attackState, new FuncPredicate(() => playerDetector.CanDetectPlayer()));
-            At(attackState, repositionState, new FuncPredicate(() => !playerDetector.CanAttackPlayer() || attackState.IsFinished()));
+            At(wanderState, attackState, new FuncPredicate(() => playerDetector.ShouldEnterCombat()));
+            At(attackState, repositionState, new FuncPredicate(() => !playerDetector.CanAttackPlayer() && attackState.IsFinished()));
             At(repositionState, attackState, new FuncPredicate(() => playerDetector.CanAttackPlayer() && repositionState.IsFinished()));
-            Any(wanderState, new FuncPredicate(() => !playerDetector.CanDetectPlayer()));
+            Any(wanderState, new FuncPredicate(() => !playerDetector.ShouldEnterCombat()));
             _stateMachine.SetState(wanderState);
         }
         void At(IState from, IState to, IPredicate condition) => _stateMachine.AddTransition(from, to, condition);

@@ -21,6 +21,12 @@ namespace _Project.Scripts.Combat.BaseEnemy {
             base.OnEnter();
             
             _playerFacade = SceneServiceLocator.Current.Player.PlayerFacade;
+            if (_playerFacade is UnityEngine.Object obj && obj == null) {
+                return;
+            }
+            if (_playerFacade == null) {
+                return;
+            }
             _startedReposition = false;
             
             _agent.ResetPath(); 
@@ -31,6 +37,12 @@ namespace _Project.Scripts.Combat.BaseEnemy {
             base.Update();
             if (_playerFacade == null) {
                 _playerFacade = SceneServiceLocator.Current.Player.PlayerFacade;
+                if (_playerFacade is UnityEngine.Object obj && obj == null) {
+                    return;
+                }
+                if (_playerFacade == null) {
+                    return;
+                }
                 return;
             }
             if (!_startedReposition) {

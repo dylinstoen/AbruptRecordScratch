@@ -37,18 +37,24 @@ namespace _Project.Scripts.Combat.HSM {
             }
 
             var target = SceneServiceLocator.Current.Player.PlayerFacade;
+            if (target is UnityEngine.Object obj && obj == null) {
+                _timer.Stop();
+                _forceStop = false;
+                return;
+            }
             if (target == null) {
-                _forceStop = true;
+                _timer.Stop();
+                _forceStop = false;
                 return;
             }
             if (NavMesh.SamplePosition(target.Root.position, out NavMeshHit hit, _chaseDeps.maxDistance, NavMesh.AllAreas)) {
                 _agent.SetDestination(hit.position);
-                _animator.SetFloat(EnemyRoot.VelocityHash, _agent.velocity.normalized.magnitude);
             }
             else {
                 _forceStop = true;
+                return;
             }
-
+            
         }
 
         protected override void OnExit() {
@@ -59,8 +65,8 @@ namespace _Project.Scripts.Combat.HSM {
         protected override State GetTransition() {
             var root = (EnemyRoot)Parent;
             if (_playerDetector.CanAttackPlayer())
-                return root.Combat;
-            return _timer.IsFinished || _forceStop ? root.Wander : null;
+                return root.CombatState;
+            return _timer.IsFinished || _forceStop ? root.WanderState : null;
         }
     }
 }
