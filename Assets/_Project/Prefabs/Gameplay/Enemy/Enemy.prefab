@@ -81,12 +81,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9156365927869978685}
-  - component: {fileID: 9091975860502606318}
-  - component: {fileID: 4269702585136103519}
-  - component: {fileID: 7196360886378537344}
-  - component: {fileID: 4426056055120742590}
-  - component: {fileID: 1279652176513796220}
-  - component: {fileID: 5193132157110799604}
+  - component: {fileID: 6889513798920999196}
+  - component: {fileID: 5469201197031566461}
   - component: {fileID: 7025267885570550748}
   - component: {fileID: 8668326620067199325}
   - component: {fileID: 6582579752358470102}
@@ -113,7 +109,7 @@ Transform:
   - {fileID: 6536319926905469761}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &9091975860502606318
+--- !u!114 &6889513798920999196
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -122,13 +118,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 7871512236174831909}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a3c4eb4f1fa7a8f458d1c681a02adcee, type: 3}
+  m_Script: {fileID: 11500000, guid: 0d248a92f914bbc42803dbf44141ca8e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Gameplay.Combat.Enemies.EnemyBrain
-  weaponController: {fileID: 4426056055120742590}
-  stateDriver: {fileID: 4269702585136103519}
-  enemyProjectile: {fileID: 0}
---- !u!114 &4269702585136103519
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Gameplay.Enemy.EnemyBrain
+--- !u!114 &5469201197031566461
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -137,105 +130,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 7871512236174831909}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1b67e72cf12d426a8add18b0bdca54d8, type: 3}
+  m_Script: {fileID: 11500000, guid: fb02a32f15dfb6345bdc72971644b41a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Combat.HSM.EnemyStateDriver
-  attackDeps:
-    shotCount: 1
-    rotationSpeed: 1
-    maxAttackAngle: 5
-    enemyWeaponController: {fileID: 4426056055120742590}
-  repositionDeps:
-    repositionType: 0
-    repositionRange: {x: 1, y: 2}
-    timeTillYouJustTryToAttackAnyWays: {x: 1, y: 2}
-    flexibility: 180
-    repositionDirection: 0
-    repositionRadiusAroundTarget: 1.5
-  wanderDeps:
-    wanderRadius: 10
-    startPosition: {x: 4.099998, y: -0.025, z: 23.16}
-    wanderZone: {fileID: 0}
-  chaseDeps:
-    maxTime: 5
-    maxDistance: 100
-  navMeshAgent: {fileID: 7025267885570550748}
-  playerDetector: {fileID: 1279652176513796220}
-  enemyWeaponController: {fileID: 4426056055120742590}
-  animator: {fileID: 7920618963179671817}
-  health: {fileID: 5193132157110799604}
-  enemyMeleeAnimEventCallback: {fileID: 3819187280068525333}
---- !u!114 &7196360886378537344
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7871512236174831909}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fcf7672ef2c000545b0a444f6fed5c26, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealthHandler
-  destroyOnDeath: 0
-  timeTilDestroyed: 5
-  collidrs:
-  - {fileID: 8668326620067199325}
-  - {fileID: 6582579752358470102}
-  health: {fileID: 5193132157110799604}
---- !u!114 &4426056055120742590
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7871512236174831909}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3ded67201fbe2834abe3809bd98492b5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Combat.Weapon.EnemyMeleeControllerAnim
-  sourceVisual: {fileID: 11400000, guid: fcb6ee864ba90454181c319abda51849, type: 2}
-  audioVisual: {fileID: 11400000, guid: caf019077c8f303469a456c9752f83d6, type: 2}
-  animator: {fileID: 7920618963179671817}
-  damage: 10
-  coolDown: 1
-  enemyMeleeAnimEventCallback: {fileID: 3819187280068525333}
-  damageCollider: {fileID: 4305478614745802118}
---- !u!114 &1279652176513796220
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7871512236174831909}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a398121e8caf4af19936ca5cc885353b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Combat.BaseEnemy.PlayerDetector
-  detectionCooldown: 1
-  detectionAngle: 60
-  detectionRadius: 10
-  innerDetectionRadius: 5
-  attackRange: 1.5
-  attackLayerMask:
-    serializedVersion: 2
-    m_Bits: 64
-  encounter: {fileID: 0}
---- !u!114 &5193132157110799604
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7871512236174831909}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 070fe56c8552478db0d54dd12189df3c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Actors.Health
-  _maxHealth: 100
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Gameplay.Enemy.EnemyHealth
+  maxHealth: 100
 --- !u!195 &7025267885570550748
 NavMeshAgent:
   m_ObjectHideFlags: 0

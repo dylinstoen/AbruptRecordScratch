@@ -29041,7 +29041,6 @@ GameObject:
   m_Component:
   - component: {fileID: 440231894}
   - component: {fileID: 440231895}
-  - component: {fileID: 440231896}
   m_Layer: 11
   m_Name: EnemyZone
   m_TagString: Untagged
@@ -29087,18 +29086,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.91130567, y: 0.6701647, z: 0.70664}
   m_Center: {x: 0.04434717, y: -0.0042216214, z: -0.08512459}
---- !u!114 &440231896
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 440231893}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 90fb85429742b80429277133a70ce7c0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyEncounter
 --- !u!1001 &441359207
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -39690,7 +39677,7 @@ PrefabInstance:
     - target: {fileID: 1279652176513796220, guid: 4fa20f6fd13fba04ba18a67a27159ffe, type: 3}
       propertyPath: encounter
       value: 
-      objectReference: {fileID: 440231896}
+      objectReference: {fileID: 0}
     - target: {fileID: 4269702585136103519, guid: 4fa20f6fd13fba04ba18a67a27159ffe, type: 3}
       propertyPath: wanderDeps.wanderZone
       value: 
@@ -75155,14 +75142,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 440231894}
     m_Modifications:
-    - target: {fileID: 1279652176513796220, guid: 4fa20f6fd13fba04ba18a67a27159ffe, type: 3}
-      propertyPath: encounter
-      value: 
-      objectReference: {fileID: 440231896}
-    - target: {fileID: 4269702585136103519, guid: 4fa20f6fd13fba04ba18a67a27159ffe, type: 3}
-      propertyPath: wanderDeps.wanderZone
-      value: 
-      objectReference: {fileID: 440231895}
     - target: {fileID: 7871512236174831909, guid: 4fa20f6fd13fba04ba18a67a27159ffe, type: 3}
       propertyPath: m_Name
       value: Enemy
@@ -75210,8 +75189,32 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7871512236174831909, guid: 4fa20f6fd13fba04ba18a67a27159ffe, type: 3}
+      insertIndex: 3
+      addedObject: {fileID: 4951759931571020070}
   m_SourcePrefab: {fileID: 100100000, guid: 4fa20f6fd13fba04ba18a67a27159ffe, type: 3}
+--- !u!1 &4951759931571020067 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7871512236174831909, guid: 4fa20f6fd13fba04ba18a67a27159ffe, type: 3}
+  m_PrefabInstance: {fileID: 4951759931571020066}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4951759931571020070
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4951759931571020067}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8446b555e0df2bd499ba4502c35d128a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Gameplay.Enemy.EnemyTarget
+  aimPoint: {fileID: 0}
+  damageReceived:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &4986424078535281087
 PrefabInstance:
   m_ObjectHideFlags: 0
