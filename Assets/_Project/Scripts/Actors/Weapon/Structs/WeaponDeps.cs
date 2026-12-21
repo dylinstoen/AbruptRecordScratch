@@ -1,11 +1,11 @@
 ﻿using _Project.Scripts.Actors.Weapon;
 using _Project.Scripts.Audio.Interfaces;
 using _Project.Scripts.Combat;
-using _Project.Scripts.Core.Level.Interface;
 using _Project.Scripts.Gameplay;
 using _Project.Scripts.UI.Reticle;
 using Unity.Cinemachine;
 using UnityEngine;
+using Assets._Project.Scripts.Level.State.Interface;
 
 namespace _Project.Scripts.Actors.Structs {
     public struct WeaponDeps {

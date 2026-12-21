@@ -1,7 +1,6 @@
 ﻿using System;
 using _Project.Scripts.Combat.BaseEnemy.Attack;
 using _Project.Scripts.Combat.BaseEnemy.Reposition;
-using _Project.Scripts.Core;
 using _Project.Scripts.Utilities;
 using _Project.Scripts.Utilities.StateMachine;
 using _Project.Scripts.Utilities.StateMachine.Interfaces;

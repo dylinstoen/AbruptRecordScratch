@@ -1,8 +1,8 @@
 using _Project.Scripts.Audio.Interfaces;
-using _Project.Scripts.Core;
 using _Project.Scripts.Items;
 using _Project.Scripts.Audio.ScriptableObjects;
 using UnityEngine;
+using Assets._Project.Scripts.Level.Services;
 
 [CreateAssetMenu(fileName = "CoinPickup", menuName = "Item/CoinPickup")]
 public class CoinPickupDefinition : ItemDefinition

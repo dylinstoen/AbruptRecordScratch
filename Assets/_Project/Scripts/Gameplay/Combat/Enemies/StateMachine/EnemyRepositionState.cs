@@ -1,6 +1,6 @@
 ﻿using _Project.Scripts.Actors;
 using _Project.Scripts.Combat.BaseEnemy.Reposition;
-using _Project.Scripts.Core;
+using Assets._Project.Scripts.Level.Services;
 using UnityEngine;
 using UnityEngine.AI;
 

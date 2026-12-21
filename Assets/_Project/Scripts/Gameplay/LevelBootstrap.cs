@@ -10,13 +10,15 @@ using _Project.Scripts.UI.Reticle;
 using KBCore.Refs;
 using Unity.Cinemachine;
 using UnityEngine;
-using _Project.Scripts.Core.Level;
-using _Project.Scripts.Core.Level.Interface;
 using _Project.Scripts.Gameplay.Combat.Enemies;
 using _Project.Scripts.UI.Pause;
 using _Project.Scripts.Gameplay.Interract;
 using _Project.Scripts.GameRoot;
 using _Project.Scripts.UI.Navigation;
+using Assets._Project.Scripts.Level.State.Interface;
+using Assets._Project.Scripts.Level.State;
+using Assets._Project.Scripts.UI.Coins;
+using Assets._Project.Scripts.Level.Coins;
 
 namespace _Project.Scripts.Gameplay {
     public class LevelBootstrap : MonoBehaviour {

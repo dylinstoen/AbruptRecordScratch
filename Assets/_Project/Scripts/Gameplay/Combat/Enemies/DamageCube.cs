@@ -1,9 +1,9 @@
 using System;
 using _Project.Scripts.Actors;
-using _Project.Scripts.Core;
 using _Project.Scripts.Gameplay;
 using _Project.Scripts.Gameplay.Combat.Struct;
 using _Project.Scripts.Gameplay.Structs;
+using Assets._Project.Scripts.Level.Services;
 using UnityEngine;
 
 namespace _Project.Scripts.Combat {

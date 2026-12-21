@@ -1,7 +1,7 @@
 ﻿using System;
 using _Project.Scripts.Audio.ScriptableObjects;
-using _Project.Scripts.Core;
 using _Project.Scripts.Gameplay.Structs;
+using Assets._Project.Scripts.Level.Services;
 using UnityEngine;
 
 namespace _Project.Scripts.Gameplay {

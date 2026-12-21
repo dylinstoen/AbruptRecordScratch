@@ -1,7 +1,7 @@
 using UnityEngine;
 using _Project.Scripts.Weapon.Stucts;
-using _Project.Scripts.Core.Level.Interface;
 using _Project.Scripts.Gameplay.Enums;
+using Assets._Project.Scripts.Level.State.Interface;
 namespace _Project.Scripts.Weapon {
     public sealed  class WeaponView : MonoBehaviour {
         [Header("Parts")]

@@ -1,12 +1,12 @@
 ﻿using _Project.Scripts.Combat.Weapon;
-using _Project.Scripts.Core;
-using _Project.Scripts.Core.Level.Interface;
 using System;
 using System.Collections.Generic;
 using System.Text;
 using Unity.VisualScripting;
 using UnityEngine;
 using _Project.Scripts.Gameplay.Enums;
+using Assets._Project.Scripts.Level.State.Interface;
+using Assets._Project.Scripts.Level.Services;
 
 namespace Assets._Project.Scripts.Gameplay.Combat.Enemies
 {

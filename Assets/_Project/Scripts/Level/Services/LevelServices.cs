@@ -3,9 +3,10 @@ using _Project.Scripts.Actors;
 using _Project.Scripts.Audio.Interfaces;
 using _Project.Scripts.Combat;
 using _Project.Scripts.Gameplay;
+using Assets._Project.Scripts.Level.Coins;
 using UnityEngine;
 
-namespace _Project.Scripts.Core {
+namespace Assets._Project.Scripts.Level.Services {
     /// <summary>
     /// For Game objects that already exist in the scene and need access to global services
     /// </summary>

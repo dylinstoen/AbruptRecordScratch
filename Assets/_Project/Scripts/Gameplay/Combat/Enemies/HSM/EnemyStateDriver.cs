@@ -6,7 +6,7 @@ using _Project.Scripts.Combat.Weapon;
 using UnityEngine;
 using _Project.Scripts.Utilities.HSM;
 using UnityEngine.AI;
-using _Project.Scripts.Core.Level.Interface;
+using Assets._Project.Scripts.Level.State.Interface;
 using _Project.Scripts.Actors;
 
 namespace _Project.Scripts.Combat.HSM {

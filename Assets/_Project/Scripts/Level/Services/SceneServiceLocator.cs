@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine;
-
-namespace _Project.Scripts.Core {
+// ARCH_KEEP:
+namespace Assets._Project.Scripts.Level.Services {
     public static class SceneServiceLocator {
         private static LevelServices _current;
         public static LevelServices Current {

@@ -1,8 +1,8 @@
 ﻿using _Project.Scripts.Actors;
 using _Project.Scripts.Combat.BaseEnemy;
 using _Project.Scripts.Combat.Weapon;
-using _Project.Scripts.Core;
 using _Project.Scripts.Utilities.HSM;
+using Assets._Project.Scripts.Level.Services;
 using System;
 using UnityEngine;
 using UnityEngine.AI;

@@ -1,8 +1,9 @@
-using _Project.Scripts.Core.Level.Interface;
+using Assets._Project.Scripts.Level.State.Interface;
 using _Project.Scripts.Gameplay;
 using _Project.Scripts.UI.DeathScreen;
 using TMPro;
 using UnityEngine;
+using Assets._Project.Scripts.Level.Coins;
 
 namespace _Project.Scripts.UI {
     public class LevelCompletedScreen : MonoBehaviour, ILevelCompleteScreen {

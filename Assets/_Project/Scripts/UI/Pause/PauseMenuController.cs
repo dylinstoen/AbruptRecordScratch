@@ -1,10 +1,10 @@
-using _Project.Scripts.Core.Level.Interface;
 using _Project.Scripts.Gameplay.Enums;
 using _Project.Scripts.GameRoot;
 using _Project.Scripts.Input;
 using _Project.Scripts.UI.Navigation;
 using System;
 using UnityEngine;
+using Assets._Project.Scripts.Level.State.Interface;
 
 namespace _Project.Scripts.UI.Pause {
     public class PauseMenuController : MonoBehaviour {

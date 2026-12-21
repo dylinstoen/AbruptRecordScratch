@@ -2,8 +2,8 @@ using _Project.Scripts.Gameplay.Enums;
 using System;
 using UnityEngine;
 
-namespace _Project.Scripts.Core.Level.Interface
-{
+// ARCH_KEEP:
+namespace Assets._Project.Scripts.Level.State.Interface {
     public interface ILevelStateSource
     {
         public LevelState CurrentState { get; }

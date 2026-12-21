@@ -1,10 +1,10 @@
 ﻿using System;
-using _Project.Scripts.Core.Level.Interface;
 using _Project.Scripts.Gameplay;
 using _Project.Scripts.Utilities;
 using _Project.Scripts.Gameplay.Enums;
 
 using UnityEngine;
+using Assets._Project.Scripts.Level.State.Interface;
 
 namespace _Project.Scripts.Combat.Weapon {
     public class ProjectileInstance : MonoBehaviour {

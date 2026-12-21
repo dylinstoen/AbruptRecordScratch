@@ -2,12 +2,12 @@
 using _Project.Scripts.Actors.Structs;
 using _Project.Scripts.Audio.Interfaces;
 using _Project.Scripts.Combat;
-using _Project.Scripts.Core.Level.Interface;
 using _Project.Scripts.Gameplay;
 using _Project.Scripts.Input;
 using _Project.Scripts.Weapon;
 using _Project.Scripts.Weapon.Enums;
 using UnityEngine;
+using Assets._Project.Scripts.Level.State.Interface;
 
 namespace _Project.Scripts.Actors {
     [RequireComponent(typeof(WeaponInventory))]

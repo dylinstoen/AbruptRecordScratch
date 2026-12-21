@@ -1,7 +1,7 @@
 ﻿using System;
 using _Project.Scripts.Actors;
-using _Project.Scripts.Core;
 using _Project.Scripts.Utilities;
+using Assets._Project.Scripts.Level.Services;
 using UnityEngine;
 
 namespace _Project.Scripts.Combat.BaseEnemy {

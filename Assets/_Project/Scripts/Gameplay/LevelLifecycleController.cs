@@ -1,5 +1,4 @@
 ﻿using _Project.Scripts.Actors;
-using _Project.Scripts.Core.Level.Interface;
 using _Project.Scripts.GameRoot;
 using _Project.Scripts.Input;
 using _Project.Scripts.UI;
@@ -9,6 +8,7 @@ using System.Collections;
 using UnityEditor.MPE;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using Assets._Project.Scripts.Level.State.Interface;
 
 namespace _Project.Scripts.Gameplay {
     public class LevelLifecycleController : MonoBehaviour {

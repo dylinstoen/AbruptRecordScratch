@@ -1,10 +1,10 @@
 using _Project.Scripts.Combat.HSM;
 using _Project.Scripts.Combat.Weapon;
-using _Project.Scripts.Core.Level.Interface;
 using _Project.Scripts.Gameplay.Enums;
 using Assets._Project.Scripts.Gameplay.Combat.Enemies;
 using Unity.VisualScripting;
 using UnityEngine;
+using Assets._Project.Scripts.Level.State.Interface;
 
 namespace _Project.Scripts.Gameplay.Combat.Enemies {
     public class EnemyBrain : MonoBehaviour {

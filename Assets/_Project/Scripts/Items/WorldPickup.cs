@@ -1,7 +1,7 @@
 ﻿using System;
 using System.ComponentModel.Design;
 using _Project.Scripts.Audio.ScriptableObjects;
-using _Project.Scripts.Core;
+using Assets._Project.Scripts.Level.Services;
 using UnityEngine;
 
 namespace _Project.Scripts.Items {

@@ -1,9 +1,10 @@
-using _Project.Scripts.Core.Level.Interface;
+using Assets._Project.Scripts.Level.State.Interface;
 using _Project.Scripts.Gameplay;
 using System;
 using UnityEngine;
 
-namespace _Project.Scripts.Core.Level {
+// ARCH_KEEP:
+namespace Assets._Project.Scripts.Level.State {
     public class EndLevelTrigger : MonoBehaviour, ILevelCompleteEvents {
 
         public event Action LevelCompleted;
